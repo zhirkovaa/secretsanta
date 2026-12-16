@@ -4,41 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тайный Санта</title>
-<meta name="claude:search" content="Страница Тайного Санты для пяти подруг, на русском и английском (кнопка RU/EN). Участница выбирает своё имя, вводит личный код и открывает подарочную коробку, внутри которой написано, кому она дарит подарок. Тёмно-зелёный зимний фон, красная коробка с бантом и падающий снег.">
+<meta name="description" content="Тайный Санта для любой компании: впиши имена, получи личные ссылки и отправь их в WhatsApp или Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#14523f,#0b2a21);--ink:#fdfcf7;--soft:light-dark(#cfe3d9,#a9c4b8);--red:#e23b3b;--gold:#f6c24a;--card:light-dark(#1b6550,#123a2e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#14523f,#0b2a21);--ink:#fdfcf7;--soft:light-dark(#cfe3d9,#a9c4b8);--red:#e23b3b;--gold:#f6c24a;--card:light-dark(#1b6550,#123a2e);--line:rgba(255,255,255,.18)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:24px 16px 40px}
-main{position:relative;z-index:1;width:100%;max-width:560px;text-align:center}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;display:grid;justify-items:center;padding:24px 16px 40px}
+main{position:relative;z-index:1;width:100%;max-width:600px;text-align:center;padding-top:8px}
 h1{font:400 clamp(40px,9vw,58px)/1.05 Lobster,cursive;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 12px}
 .sub{color:var(--soft);margin:0 0 18px}
-svg.box{width:min(240px,62vw);height:auto;display:block;margin:0 auto 14px;overflow:visible}
+svg.box{width:min(200px,50vw);height:auto;display:block;margin:0 auto 14px;overflow:visible}
 #lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
 .open #lid{transform:translate(70px,-110px) rotate(28deg)}
-.panel{background:var(--card);border-radius:20px;padding:20px}
-.names{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
-button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 18px}
-.names button{background:transparent;color:var(--ink);border:2px solid var(--soft)}
-.names button[aria-pressed=true]{background:var(--ink);color:#14523f;border-color:var(--ink);font-weight:700}
-label{display:block;color:var(--soft);font-size:15px;margin-bottom:6px}
-input{font:inherit;font-size:17px;width:100%;max-width:300px;min-height:48px;border-radius:12px;border:2px solid transparent;padding:8px 14px;text-align:center;background:#fdfcf7;color:#14261f}
-input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.go{display:block;margin:14px auto 0;background:var(--red);color:#fff;font-weight:700;padding:10px 28px}
-.go:disabled{opacity:.5;cursor:default}
+.panel{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);background:transparent}
+.main{background:var(--red);color:#fff;font-weight:700;padding:10px 28px}
+.ghost{border:2px solid var(--soft)}
+.link{color:var(--soft);text-decoration:underline;padding:4px 8px;min-height:36px}
+button:focus-visible,.btn:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.lang{position:absolute;top:0;right:0;z-index:2;border:2px solid var(--soft);font-weight:700;padding:6px 14px}
+@media(max-width:600px){main{padding-top:52px}}
+.rows{display:grid;gap:8px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}
+.row span{width:1.6em;color:var(--soft);font-size:15px;text-align:end}
+.row input{flex:1}
+.row button{min-height:44px;width:44px;padding:0;color:var(--soft);font-size:22px}
+input{font:inherit;font-size:17px;width:100%;min-height:48px;border-radius:12px;border:2px solid transparent;padding:8px 14px;background:#fdfcf7;color:#14261f}
+input.bad{border-color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .err{color:#ffb4a8;min-height:1.5em;margin:10px 0 0;font-size:15px}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.id{display:inline-block;font-weight:700;letter-spacing:.08em;background:var(--ink);color:#14523f;border-radius:8px;padding:2px 10px;margin-inline-start:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.status{display:inline-block;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:10px}
+.status.ok{background:var(--gold);color:#3a2a00}.status.lock{background:var(--ink);color:#14523f}
+.people{list-style:none;padding:0;margin:14px 0 0;text-align:start}
+.people li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.people b{flex:1 1 140px}
+.people .btn,.people button{min-height:40px;padding:6px 14px;font-size:15px;border:2px solid var(--soft)}
+.people .done{border-color:var(--gold);color:var(--gold)}
+.mine{list-style:none;padding:0;margin:0;text-align:start}
+.mine li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mine li:first-child{border-top:0}
+.mine small{color:var(--soft);flex:1 1 160px}
 .result{display:none}
 .open .result{display:block;animation:pop .6s .5s both}
-.open form{display:none}
+.open .before{display:none}
 .result p{margin:0;color:var(--soft)}
-.result strong{display:block;font:400 clamp(44px,11vw,64px)/1.1 Lobster,cursive;color:var(--gold);margin:6px 0 10px}
-.again{background:transparent;color:var(--soft);text-decoration:underline;margin-top:8px}
-.lang{position:absolute;top:0;right:0;z-index:2;background:transparent;color:var(--ink);border:2px solid var(--soft);font-weight:700;padding:6px 14px}
-main{padding-top:8px}
-@media(max-width:600px){main{padding-top:52px}}
-.foot{color:var(--soft);font-size:13px;margin-top:18px}
+.result strong{display:block;font:400 clamp(44px,11vw,64px)/1.1 Lobster,cursive;color:var(--gold);margin:6px 0 10px;overflow-wrap:anywhere}
+.foot{color:var(--soft);font-size:13px;margin-top:8px}
+.foot a{color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#14523f;font-weight:500;border-radius:999px;padding:10px 20px;z-index:5;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){#lid{transition:none}.open .result{animation:none}#snow{display:none}}
@@ -47,9 +68,8 @@ main{padding-top:8px}
 <body>
 <canvas id="snow"></canvas>
 <main id="app">
-  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  <button class="lang" id="lang" type="button">EN</button>
   <h1 data-i="title">Тайный Санта</h1>
-  <p class="sub" data-i="sub">Выбери своё имя, введи личный код — и коробка откроется только для тебя.</p>
 
   <svg class="box" viewBox="0 0 200 190" aria-hidden="true">
     <rect x="30" y="80" width="140" height="105" rx="8" fill="#e23b3b"/>
@@ -63,105 +83,319 @@ main{padding-top:8px}
     </g>
   </svg>
 
-  <div class="panel">
-    <form id="f" novalidate>
-      <div class="names" id="names" role="group" aria-label="Кто ты?"></div>
-      <label for="code" data-i="label">Твой секретный код</label>
-      <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например, снежок-42">
-      <button class="go" id="go" disabled>Открыть подарок</button>
-      <p class="err" id="err" role="alert"></p>
-    </form>
-    <div class="result" aria-live="polite">
-      <p><span id="who"></span><span data-i="you">, ты Тайный Санта для</span></p>
-      <strong id="to"></strong>
-      <p data-i="shh">Тсс! Никому не говори 🤫</p>
-      <button class="again" id="again" type="button" data-i="close">Закрыть коробку</button>
+  <!-- Организатор: ввод имён -->
+  <section id="vEdit" hidden>
+    <p class="sub" data-i="subEdit"></p>
+    <div class="panel">
+      <h2 data-i="whoPlays"></h2>
+      <form id="fEdit" novalidate>
+        <div class="rows" id="rows"></div>
+        <div class="acts">
+          <button type="button" class="ghost" id="add" data-i="add"></button>
+          <button class="main" data-i="verify"></button>
+        </div>
+        <p class="err" id="errEdit" role="alert"></p>
+        <p class="hint" data-i="pasteHint"></p>
+      </form>
     </div>
-  </div>
-  <p class="foot" id="foot"></p>
+  </section>
+
+  <!-- Организатор: проверенный список и рассылка -->
+  <section id="vShare" hidden>
+    <div class="panel">
+      <span class="status" id="status"></span>
+      <h2><span data-i="list"></span><span class="id" id="gid"></span></h2>
+      <p class="hint" id="shareHint"></p>
+      <ul class="people" id="people"></ul>
+      <div class="acts" style="margin-top:14px">
+        <button type="button" class="ghost" id="copyAll" data-i="copyAll"></button>
+        <button type="button" class="ghost" id="edit" data-i="edit"></button>
+        <button type="button" class="ghost" id="newG" data-i="newGroup"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Участник: личная ссылка -->
+  <section id="vMe" hidden>
+    <div class="panel">
+      <div class="before">
+        <h2 id="hello"></h2>
+        <p class="hint" id="meInfo"></p>
+        <div class="chips" id="meChips"></div>
+        <button class="main" id="openGift" type="button" data-i="open"></button>
+        <p class="hint" data-i="onlyYou"></p>
+      </div>
+      <div class="result" aria-live="polite">
+        <p id="youAre"></p>
+        <strong id="to"></strong>
+        <p data-i="shh"></p>
+      </div>
+    </div>
+    <a class="link btn" href="./" id="own" data-i="makeOwn"></a>
+  </section>
+
+  <!-- Плохая ссылка -->
+  <section id="vBad" hidden>
+    <div class="panel"><p data-i="badLink"></p><a class="btn main" href="./" data-i="makeOwn"></a></div>
+  </section>
+
+  <!-- Мои группы -->
+  <section id="vMine" hidden>
+    <div class="panel">
+      <h2 data-i="myGroups"></h2>
+      <ul class="mine" id="mine"></ul>
+    </div>
+  </section>
+
+  <p class="foot"><a href="friends.html" data-i="friends"></a></p>
 </main>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const DATA = /*DATA*/{"drawn":"2026-12-16","people":[{"name":"Алина","salt":"4btyYuXDc2AQ7lXKMPnraw==","iv":"z7Dtrc3zVEV/nOVh","ct":"iTwhH10X6ExSaslr/XN4Cp8tWqkaskcj"},{"name":"Алена","salt":"LJBqVv7j5li7FMhvbVn6NQ==","iv":"O4LG7uLBkv60SJ7R","ct":"GMnn8NuRhRvfBF6OZCZIkKOWFjq/YRvQ"},{"name":"Лена","salt":"aQYzxvuhtjOiNupL3hKjGQ==","iv":"JO9u/wGs9L9VnoOY","ct":"E8krKeYfMdQCdAKIU7dliBv6CAVpuOyTkGo="},{"name":"Надя","salt":"Cahh7MpCz9BKxGsqUTk4Gw==","iv":"Dp3WdX8M0hxEaRZI","ct":"Pcu2+roUpNZLmubNxtl2QFpRsCGY0cdBa6vdHA=="},{"name":"Наташа","salt":"Hpsgmj9Jcw8sD3VH3kszmg==","iv":"ycuVnrwwQbSucJkh","ct":"ZrFXpFMxWcChYRqG6lZNTcgDUxWzTuDQQFk="}]}/*END*/;
+const T = {
+  ru: {
+    title: 'Тайный Санта', other: 'EN', otherLabel: 'Switch to English',
+    subEdit: 'Впиши имена всех участников. Каждый получит личную ссылку и узнает только, кому дарит подарок.',
+    whoPlays: 'Кто участвует?', add: '+ Добавить', verify: 'Проверить список', name: 'Имя',
+    remove: 'Убрать', pasteHint: 'Можно вставить сразу весь список — по одному имени на строку или через запятую.',
+    eMin: 'Нужно хотя бы 3 участника.', eMax: 'Не больше 100 участников.', eDup: 'Имена повторяются — сделай их разными (например, «Лена К.»).', eLong: 'Имя слишком длинное (до 40 символов).',
+    list: 'Список', verified: '✓ Список проверен', locked: '🔒 Список закрыт',
+    hintOpen: 'Пары уже распределены, но их никто не видит. Отправь каждому его личную ссылку. После первой отправки список закроется.',
+    hintLocked: 'Изменить список больше нельзя. Можно отправить ссылки ещё раз.',
+    copy: 'Копировать', copyAll: 'Скопировать все ссылки', edit: 'Изменить список', newGroup: 'Новая группа',
+    copied: 'Ссылка скопирована', copiedAll: 'Все ссылки скопированы', copyFail: 'Не удалось скопировать',
+    msg: (n, id, u) => `${n}, привет! 🎅 Это твоя личная ссылка на Тайного Санту (группа ${id}). Открой и узнай, кому даришь подарок. Никому её не показывай!\n${u}`,
+    hello: n => `Привет, ${n}!`, meInfo: (id, c) => `Группа ${id} · ${c} ${plural(c, 'участник', 'участника', 'участников')}`,
+    open: 'Открыть подарок', onlyYou: 'Эта ссылка только для тебя.',
+    youAre: n => `${n}, ты Тайный Санта для`, shh: 'Тсс! Никому не говори 🤫',
+    makeOwn: 'Создать свою группу', badLink: 'Ссылка повреждена. Попроси организатора прислать её ещё раз.',
+    myGroups: 'Мои группы', openG: 'Открыть', people: c => `${c} ${plural(c, 'участник', 'участника', 'участников')}`,
+    friends: 'Жеребьёвка Алины, Алены, Лены, Нади и Наташи (по кодам) →'
+  },
+  en: {
+    title: 'Secret Santa', other: 'RU', otherLabel: 'Переключить на русский',
+    subEdit: 'Enter everyone’s names. Each person gets a personal link and only sees who they’re giving a gift to.',
+    whoPlays: 'Who’s playing?', add: '+ Add', verify: 'Check the list', name: 'Name',
+    remove: 'Remove', pasteHint: 'You can paste the whole list at once — one name per line or separated by commas.',
+    eMin: 'You need at least 3 people.', eMax: 'No more than 100 people.', eDup: 'Some names repeat — make them unique (e.g. “Lena K.”).', eLong: 'A name is too long (max 40 characters).',
+    list: 'List', verified: '✓ List checked', locked: '🔒 List locked',
+    hintOpen: 'The pairs are drawn, but nobody can see them. Send each person their own link. The list locks after the first share.',
+    hintLocked: 'The list can’t be changed anymore. You can resend the links.',
+    copy: 'Copy', copyAll: 'Copy all links', edit: 'Edit list', newGroup: 'New group',
+    copied: 'Link copied', copiedAll: 'All links copied', copyFail: 'Couldn’t copy',
+    msg: (n, id, u) => `Hi ${n}! 🎅 Here’s your personal Secret Santa link (group ${id}). Open it to see who you’re giving a gift to. Don’t show it to anyone!\n${u}`,
+    hello: n => `Hi, ${n}!`, meInfo: (id, c) => `Group ${id} · ${c} people`,
+    open: 'Open the gift', onlyYou: 'This link is just for you.',
+    youAre: n => `${n}, you are the Secret Santa for`, shh: 'Shh! Don’t tell anyone 🤫',
+    makeOwn: 'Create your own group', badLink: 'This link is broken. Ask the organizer to send it again.',
+    myGroups: 'My groups', openG: 'Open', people: c => `${c} people`,
+    friends: 'Alina, Alena, Lena, Nadya & Natasha’s draw (with codes) →'
+  }
+};
+function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many; }
 
 const $ = id => document.getElementById(id);
-const app = $('app'), names = $('names'), code = $('code'), go = $('go'), err = $('err');
-let me = null;
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-names.innerHTML = DATA.people.map(p => `<button type="button" aria-pressed="false" data-n="${esc(p.name)}">${esc(p.name)}</button>`).join('');
-const T = {
-  ru: { title: 'Тайный Санта', sub: 'Выбери своё имя, введи личный код — и коробка откроется только для тебя.', label: 'Твой секретный код', ph: 'например, снежок-42', go: 'Открыть подарок', busy: 'Открываю…', you: ', ты Тайный Санта для', shh: 'Тсс! Никому не говори 🤫', close: 'Закрыть коробку', who: 'Кто ты?', bad: 'Код не подходит. Проверь, что выбрано твоё имя и код без опечаток.', drawn: d => `Жеребьёвка проведена ${d}`, none: 'Жеребьёвка ещё не проведена', other: 'EN', otherLabel: 'Switch to English' },
-  en: { title: 'Secret Santa', sub: 'Pick your name, enter your personal code, and the box will open just for you.', label: 'Your secret code (in Russian, as you got it)', ph: 'e.g. снежок-42', go: 'Open the gift', busy: 'Opening…', you: ', you are the Secret Santa for', shh: 'Shh! Don’t tell anyone 🤫', close: 'Close the box', who: 'Who are you?', bad: 'Wrong code. Check that you picked your own name and typed the code correctly.', drawn: d => `Draw made on ${d}`, none: 'The draw hasn’t been made yet', other: 'RU', otherLabel: 'Переключить на русский' }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const EN_NAMES = { 'Алина': 'Alina', 'Алена': 'Alena', 'Лена': 'Lena', 'Надя': 'Nadya', 'Наташа': 'Natasha' };
-let lang = 'ru';
-try { if (localStorage.getItem('santa-lang') === 'en') lang = 'en'; } catch {}
-const nm = n => lang === 'en' ? (EN_NAMES[n] || n) : n;
-let gift = null;
-function applyLang() {
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  document.title = t.title;
-  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t[el.dataset.i]; });
-  code.placeholder = t.ph;
-  if (!go.dataset.busy) go.textContent = t.go;
-  names.setAttribute('aria-label', t.who);
-  names.querySelectorAll('button').forEach(b => { b.textContent = nm(b.dataset.n); });
-  $('foot').textContent = DATA.drawn ? t.drawn(DATA.drawn.split('-').reverse().join('.')) : t.none;
-  if (err.textContent) err.textContent = t.bad;
-  if (me) $('who').textContent = nm(me);
-  if (gift) $('to').textContent = nm(gift);
-  $('lang').textContent = t.other;
-  $('lang').setAttribute('aria-label', t.otherLabel);
+
+let lang = store.get('santa-lang', 'ru') === 'en' ? 'en' : 'ru';
+const t = k => T[lang][k];
+
+// ---------- данные ----------
+const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const newId = () => Array.from({ length: 6 }, () => ALPH[rnd(ALPH.length)]).join('');
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// один общий круг: никто не дарит себе и нет пар «друг другу» (при 3+ участниках)
+function draw(n) {
+  const order = shuffle([...Array(n).keys()]), to = Array(n);
+  order.forEach((p, i) => { to[p] = order[(i + 1) % n]; });
+  return to;
 }
-$('lang').addEventListener('click', () => {
-  lang = lang === 'ru' ? 'en' : 'ru';
-  try { localStorage.setItem('santa-lang', lang); } catch {}
-  applyLang();
+const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const pack = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+const unpack = s => JSON.parse(new TextDecoder().decode(unb64u(s)));
+const base = location.href.split('#')[0];
+const linkFor = (g, i) => `${base}#p=${pack({ g: g.id, n: g.names, m: i, t: g.to[i] })}`;
+
+let draft = store.get('santa-draft', ['', '', '']);
+let groups = store.get('santa-groups', []);           // [{id, names, to, locked, date}]
+let cur = null;                                         // открытая группа организатора
+const saveGroups = () => store.set('santa-groups', groups);
+
+// ---------- ввод имён ----------
+const rows = $('rows');
+function renderRows() {
+  rows.innerHTML = draft.map((v, i) => `<div class="row"><span>${i + 1}</span><input data-k="${i}" value="${esc(v)}" maxlength="40" autocomplete="off" aria-label="${esc(t('name'))} ${i + 1}"><button type="button" data-rm="${i}" aria-label="${esc(t('remove'))}">×</button></div>`).join('');
+}
+rows.addEventListener('input', e => {
+  const k = e.target.dataset.k; if (k == null) return;
+  const v = e.target.value;
+  if (/[\n,;]/.test(v)) {                                  // вставили список
+    const parts = v.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+    draft.splice(+k, 1, ...parts); if (!draft.length) draft = [''];
+    store.set('santa-draft', draft); renderRows();
+    rows.querySelectorAll('input')[Math.min(+k + parts.length, draft.length) - 1]?.focus();
+    return;
+  }
+  draft[+k] = v; e.target.classList.remove('bad'); $('errEdit').textContent = ''; store.set('santa-draft', draft);
 });
+rows.addEventListener('paste', e => {
+  const k = e.target.dataset.k; if (k == null) return;
+  const txt = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  if (!/[\n,;]/.test(txt)) return;
+  e.preventDefault();
+  const parts = txt.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+  const keep = draft[+k].trim() ? [draft[+k]] : [];
+  draft.splice(+k, 1, ...keep, ...parts);
+  store.set('santa-draft', draft); renderRows();
+});
+rows.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.dataset.k != null) { e.preventDefault(); addRow(+e.target.dataset.k + 1); }
+});
+rows.addEventListener('click', e => {
+  const i = e.target.dataset.rm; if (i == null) return;
+  draft.splice(+i, 1); if (draft.length < 1) draft.push('');
+  store.set('santa-draft', draft); renderRows();
+});
+function addRow(at = draft.length) {
+  draft.splice(at, 0, ''); store.set('santa-draft', draft); renderRows();
+  rows.querySelectorAll('input')[at]?.focus();
+}
+$('add').addEventListener('click', () => addRow());
+
+$('fEdit').addEventListener('submit', e => {
+  e.preventDefault();
+  const names = draft.map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const key = s => s.toLowerCase().replace(/ё/g, 'е');
+  const err = $('errEdit');
+  rows.querySelectorAll('input').forEach(x => x.classList.remove('bad'));
+  if (names.length < 3) return void (err.textContent = t('eMin'));
+  if (names.length > 100) return void (err.textContent = t('eMax'));
+  if (names.some(n => n.length > 40)) return void (err.textContent = t('eLong'));
+  const seen = new Map(), dups = new Set();
+  names.forEach(n => { const k = key(n); if (seen.has(k)) dups.add(k); seen.set(k, 1); });
+  if (dups.size) {
+    rows.querySelectorAll('input').forEach(x => { if (dups.has(key(x.value.trim().replace(/\s+/g, ' ')))) x.classList.add('bad'); });
+    return void (err.textContent = t('eDup'));
+  }
+  // список проверен: выдаём ID и сразу тянем пары (до рассылки их можно перетянуть, изменив список)
+  draft = names; store.set('santa-draft', draft);
+  cur = { id: newId(), names, to: draw(names.length), locked: false, sent: [], date: new Date().toLocaleDateString('sv') };
+  store.set('santa-cur', cur);
+  location.hash = 'g-' + cur.id;
+});
+
+// ---------- рассылка ----------
+function lock() {
+  if (cur.locked) return;
+  cur.locked = true;
+  groups = groups.filter(g => g.id !== cur.id); groups.unshift(cur); saveGroups();
+  store.set('santa-cur', null); store.set('santa-draft', ['', '', '']); draft = ['', '', ''];
+  renderShare();
+}
+function markSent(i) {
+  if (!cur.sent.includes(i)) cur.sent.push(i);
+  lock(); saveGroups(); renderShare();
+}
+function renderShare() {
+  const g = cur;
+  $('gid').textContent = g.id;
+  $('status').className = 'status ' + (g.locked ? 'lock' : 'ok');
+  $('status').textContent = g.locked ? t('locked') : t('verified');
+  $('shareHint').textContent = g.locked ? t('hintLocked') : t('hintOpen');
+  $('edit').hidden = g.locked;
+  $('newG').hidden = !g.locked;
+  $('people').innerHTML = g.names.map((n, i) => {
+    const u = linkFor(g, i), m = encodeURIComponent(t('msg')(n, g.id, u)), done = g.sent.includes(i) ? ' done' : '';
+    return `<li><b>${esc(n)}</b>
+      <button type="button" class="${done}" data-copy="${i}">${esc(t('copy'))}</button>
+      <a class="btn${done}" data-sent="${i}" target="_blank" rel="noopener" href="https://wa.me/?text=${m}">WhatsApp</a>
+      <a class="btn${done}" data-sent="${i}" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t('msg')(n, g.id, '').trim())}">Telegram</a></li>`;
+  }).join('');
+}
+async function copy(text, ok) {
+  try { await navigator.clipboard.writeText(text); toast(ok); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select(); let r = false; try { r = document.execCommand('copy'); } catch {}
+    ta.remove(); toast(r ? ok : t('copyFail')); return r;
+  }
+}
+$('people').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]'), s = e.target.closest('[data-sent]');
+  if (c) { const i = +c.dataset.copy; if (await copy(t('msg')(cur.names[i], cur.id, linkFor(cur, i)), t('copied'))) markSent(i); }
+  else if (s) setTimeout(() => markSent(+s.dataset.sent), 0);   // ссылка откроется, затем список закроется
+});
+$('copyAll').addEventListener('click', async () => {
+  const all = cur.names.map((n, i) => `${n}: ${linkFor(cur, i)}`).join('\n\n');
+  if (await copy(all, t('copiedAll'))) { cur.sent = cur.names.map((_, i) => i); lock(); saveGroups(); renderShare(); }
+});
+$('edit').addEventListener('click', () => { store.set('santa-cur', null); cur = null; location.hash = ''; });
+$('newG').addEventListener('click', () => { cur = null; location.hash = ''; });
+
+// ---------- участник ----------
+let me = null;
+function renderMe() {
+  $('hello').textContent = t('hello')(me.n[me.m]);
+  $('meInfo').textContent = t('meInfo')(me.g, me.n.length);
+  $('meChips').innerHTML = me.n.map(n => `<span>${esc(n)}</span>`).join('');
+  $('youAre').textContent = t('youAre')(me.n[me.m]);
+  $('to').textContent = me.n[me.t];
+}
+$('openGift').addEventListener('click', () => $('app').classList.add('open'));
+
+// ---------- мои группы ----------
+function renderMine() {
+  $('vMine').hidden = !groups.length;
+  $('mine').innerHTML = groups.map(g => `<li><span class="id">${esc(g.id)}</span><small>${esc(t('people')(g.names.length))} · ${esc(g.names.slice(0, 4).join(', '))}${g.names.length > 4 ? '…' : ''}</small><a class="btn ghost" style="min-height:36px;padding:4px 14px;font-size:15px" href="#g-${esc(g.id)}">${esc(t('openG'))}</a></li>`).join('');
+}
+
+// ---------- маршрутизация ----------
+function route() {
+  const h = location.hash.slice(1);
+  $('app').classList.remove('open');
+  ['vEdit', 'vShare', 'vMe', 'vBad', 'vMine'].forEach(v => $(v).hidden = true);
+  me = null;
+  if (h.startsWith('p=')) {
+    try {
+      const d = unpack(h.slice(2));
+      if (!Array.isArray(d.n) || d.n[d.m] == null || d.n[d.t] == null) throw 0;
+      me = d; $('vMe').hidden = false; renderMe();
+    } catch { $('vBad').hidden = false; }
+    return;
+  }
+  if (h.startsWith('g-')) {
+    const id = h.slice(2), saved = store.get('santa-cur', null);
+    cur = groups.find(g => g.id === id) || (cur && cur.id === id ? cur : null) || (saved && saved.id === id ? saved : null);
+    if (cur) { $('vShare').hidden = false; renderShare(); return; }
+  }
+  cur = null;
+  $('vEdit').hidden = false; renderRows(); renderMine();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+// ---------- язык ----------
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  $('lang').textContent = t('other'); $('lang').setAttribute('aria-label', t('otherLabel'));
+  route();
+}
+$('lang').addEventListener('click', () => { lang = lang === 'ru' ? 'en' : 'ru'; store.set('santa-lang', lang); applyLang(); });
+
+let tt;
+function toast(s) { const el = $('toast'); el.textContent = s; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1800); }
+
 applyLang();
 
-const sync = () => { go.disabled = !(me && code.value.trim()); };
-names.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  me = b.dataset.n;
-  names.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  err.textContent = ''; sync(); code.focus();
-});
-code.addEventListener('input', () => { err.textContent = ''; sync(); });
-
-const norm = s => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, '');
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-
-async function decrypt(p, c) {
-  const enc = new TextEncoder();
-  const base = await crypto.subtle.importKey('raw', enc.encode(norm(c)), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(p.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(p.iv) }, key, unb64(p.ct));
-  return new TextDecoder().decode(out);
-}
-
-$('f').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (go.disabled) return;
-  go.disabled = true; go.dataset.busy = 1; go.textContent = T[lang].busy;
-  try {
-    const to = await decrypt(DATA.people.find(p => p.name === me), code.value);
-    gift = to; $('who').textContent = nm(me); $('to').textContent = nm(to);
-    app.classList.add('open');
-  } catch {
-    err.textContent = T[lang].bad;
-  }
-  delete go.dataset.busy; go.textContent = T[lang].go; sync();
-});
-
-$('again').addEventListener('click', () => {
-  app.classList.remove('open'); code.value = ''; gift = null; $('to').textContent = ''; sync();
-});
-
-// снег
+// ---------- снег ----------
 const cv = $('snow'), ctx = cv.getContext('2d');
 let flakes = [];
 const size = () => { cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: 1 + Math.random() * 2.5, s: .4 + Math.random() })); };

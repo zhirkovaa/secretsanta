@@ -1,7 +1,7 @@
 // Жеребьёвка Тайного Санты.
 // Запуск: node draw.mjs
 // Перемешивает участниц (никто не дарит сам себе), шифрует пару каждой
-// её личным кодом и вшивает результат в index.html. Коды пишутся в codes.txt.
+// её личным кодом и вшивает результат в friends.html. Коды пишутся в codes.txt.
 import { webcrypto as crypto } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -36,12 +36,12 @@ for (const [i, p] of people.entries()) {
   data.push({ name: p, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) });
 }
 
-const html = readFileSync('index.html', 'utf8').replace(
+const html = readFileSync('friends.html', 'utf8').replace(
   /\/\*DATA\*\/[\s\S]*?\/\*END\*\//,
   `/*DATA*/${JSON.stringify({ drawn: new Date().toISOString().slice(0, 10), people: data })}/*END*/`
 );
-writeFileSync('index.html', html);
+writeFileSync('friends.html', html);
 writeFileSync('codes.txt',
   'Отправь каждой подруге ТОЛЬКО её код (в личку):\n\n' +
   people.map(p => `${p}: ${codes[p]}`).join('\n') + '\n');
-console.log('Готово! Пары зашифрованы в index.html, коды — в codes.txt');
+console.log('Готово! Пары зашифрованы в friends.html, коды — в codes.txt');
