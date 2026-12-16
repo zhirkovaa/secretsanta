@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тайный Санта</title>
-<meta name="description" content="Тайный Санта для любой компании: впиши имена, получи личные ссылки и отправь их в WhatsApp или Telegram.">
+<title>Secret Santa</title>
+<meta name="description" content="Secret Santa for any group: enter the names, get personal links and send them via WhatsApp or Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -24,8 +24,6 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:
 .ghost{border:2px solid var(--soft)}
 .link{color:var(--soft);text-decoration:underline;padding:4px 8px;min-height:36px}
 button:focus-visible,.btn:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2px}
-.lang{position:absolute;top:0;right:0;z-index:2;border:2px solid var(--soft);font-weight:700;padding:6px 14px}
-@media(max-width:600px){main{padding-top:52px}}
 .rows{display:grid;gap:8px;margin-bottom:12px}
 .row{display:flex;gap:8px;align-items:center}
 .row span{width:1.6em;color:var(--soft);font-size:15px;text-align:end}
@@ -55,8 +53,6 @@ input.bad{border-color:var(--red)}
 .open .before{display:none}
 .result p{margin:0;color:var(--soft)}
 .result strong{display:block;font:400 clamp(44px,11vw,64px)/1.1 Lobster,cursive;color:var(--gold);margin:6px 0 10px;overflow-wrap:anywhere}
-.foot{color:var(--soft);font-size:13px;margin-top:8px}
-.foot a{color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#14523f;font-weight:500;border-radius:999px;padding:10px 20px;z-index:5;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
@@ -68,8 +64,7 @@ input.bad{border-color:var(--red)}
 <body>
 <canvas id="snow"></canvas>
 <main id="app">
-  <button class="lang" id="lang" type="button">EN</button>
-  <h1 data-i="title">Тайный Санта</h1>
+  <h1 data-i="title">Secret Santa</h1>
 
   <svg class="box" viewBox="0 0 200 190" aria-hidden="true">
     <rect x="30" y="80" width="140" height="105" rx="8" fill="#e23b3b"/>
@@ -83,7 +78,7 @@ input.bad{border-color:var(--red)}
     </g>
   </svg>
 
-  <!-- Организатор: ввод имён -->
+  <!-- Organizer: names -->
   <section id="vEdit" hidden>
     <p class="sub" data-i="subEdit"></p>
     <div class="panel">
@@ -100,7 +95,7 @@ input.bad{border-color:var(--red)}
     </div>
   </section>
 
-  <!-- Организатор: проверенный список и рассылка -->
+  <!-- Organizer: checked list and sharing -->
   <section id="vShare" hidden>
     <div class="panel">
       <span class="status" id="status"></span>
@@ -115,7 +110,7 @@ input.bad{border-color:var(--red)}
     </div>
   </section>
 
-  <!-- Участник: личная ссылка -->
+  <!-- Participant: personal link -->
   <section id="vMe" hidden>
     <div class="panel">
       <div class="before">
@@ -134,12 +129,12 @@ input.bad{border-color:var(--red)}
     <a class="link btn" href="./" id="own" data-i="makeOwn"></a>
   </section>
 
-  <!-- Плохая ссылка -->
+  <!-- Broken link -->
   <section id="vBad" hidden>
     <div class="panel"><p data-i="badLink"></p><a class="btn main" href="./" data-i="makeOwn"></a></div>
   </section>
 
-  <!-- Мои группы -->
+  <!-- My groups -->
   <section id="vMine" hidden>
     <div class="panel">
       <h2 data-i="myGroups"></h2>
@@ -147,34 +142,14 @@ input.bad{border-color:var(--red)}
     </div>
   </section>
 
-  <p class="foot"><a href="friends.html" data-i="friends"></a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const T = {
-  ru: {
-    title: 'Тайный Санта', other: 'EN', otherLabel: 'Switch to English',
-    subEdit: 'Впиши имена всех участников. Каждый получит личную ссылку и узнает только, кому дарит подарок.',
-    whoPlays: 'Кто участвует?', add: '+ Добавить', verify: 'Проверить список', name: 'Имя',
-    remove: 'Убрать', pasteHint: 'Можно вставить сразу весь список — по одному имени на строку или через запятую.',
-    eMin: 'Нужно хотя бы 3 участника.', eMax: 'Не больше 100 участников.', eDup: 'Имена повторяются — сделай их разными (например, «Лена К.»).', eLong: 'Имя слишком длинное (до 40 символов).',
-    list: 'Список', verified: '✓ Список проверен', locked: '🔒 Список закрыт',
-    hintOpen: 'Пары уже распределены, но их никто не видит. Отправь каждому его личную ссылку. После первой отправки список закроется.',
-    hintLocked: 'Изменить список больше нельзя. Можно отправить ссылки ещё раз.',
-    copy: 'Копировать', copyAll: 'Скопировать все ссылки', edit: 'Изменить список', newGroup: 'Новая группа',
-    copied: 'Ссылка скопирована', copiedAll: 'Все ссылки скопированы', copyFail: 'Не удалось скопировать',
-    msg: (n, id, u) => `${n}, привет! 🎅 Это твоя личная ссылка на Тайного Санту (группа ${id}). Открой и узнай, кому даришь подарок. Никому её не показывай!\n${u}`,
-    hello: n => `Привет, ${n}!`, meInfo: (id, c) => `Группа ${id} · ${c} ${plural(c, 'участник', 'участника', 'участников')}`,
-    open: 'Открыть подарок', onlyYou: 'Эта ссылка только для тебя.',
-    youAre: n => `${n}, ты Тайный Санта для`, shh: 'Тсс! Никому не говори 🤫',
-    makeOwn: 'Создать свою группу', badLink: 'Ссылка повреждена. Попроси организатора прислать её ещё раз.',
-    myGroups: 'Мои группы', openG: 'Открыть', people: c => `${c} ${plural(c, 'участник', 'участника', 'участников')}`,
-    friends: 'Жеребьёвка Алины, Алены, Лены, Нади и Наташи (по кодам) →'
-  },
   en: {
-    title: 'Secret Santa', other: 'RU', otherLabel: 'Переключить на русский',
+    title: 'Secret Santa',
     subEdit: 'Enter everyone’s names. Each person gets a personal link and only sees who they’re giving a gift to.',
     whoPlays: 'Who’s playing?', add: '+ Add', verify: 'Check the list', name: 'Name',
     remove: 'Remove', pasteHint: 'You can paste the whole list at once — one name per line or separated by commas.',
@@ -189,11 +164,9 @@ const T = {
     open: 'Open the gift', onlyYou: 'This link is just for you.',
     youAre: n => `${n}, you are the Secret Santa for`, shh: 'Shh! Don’t tell anyone 🤫',
     makeOwn: 'Create your own group', badLink: 'This link is broken. Ask the organizer to send it again.',
-    myGroups: 'My groups', openG: 'Open', people: c => `${c} people`,
-    friends: 'Alina, Alena, Lena, Nadya & Natasha’s draw (with codes) →'
+    myGroups: 'My groups', openG: 'Open', people: c => `${c} people`
   }
 };
-function plural(n, one, few, many) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many; }
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -202,15 +175,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-let lang = store.get('santa-lang', 'ru') === 'en' ? 'en' : 'ru';
-const t = k => T[lang][k];
+const t = k => T.en[k];
 
-// ---------- данные ----------
+// ---------- data ----------
 const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const newId = () => Array.from({ length: 6 }, () => ALPH[rnd(ALPH.length)]).join('');
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// один общий круг: никто не дарит себе и нет пар «друг другу» (при 3+ участниках)
+// one big circle: nobody draws themselves and no two people draw each other (3+ people)
 function draw(n) {
   const order = shuffle([...Array(n).keys()]), to = Array(n);
   order.forEach((p, i) => { to[p] = order[(i + 1) % n]; });
@@ -225,10 +197,10 @@ const linkFor = (g, i) => `${base}#p=${pack({ g: g.id, n: g.names, m: i, t: g.to
 
 let draft = store.get('santa-draft', ['', '', '']);
 let groups = store.get('santa-groups', []);           // [{id, names, to, locked, date}]
-let cur = null;                                         // открытая группа организатора
+let cur = null;                                         // the organizer's open group
 const saveGroups = () => store.set('santa-groups', groups);
 
-// ---------- ввод имён ----------
+// ---------- name entry ----------
 const rows = $('rows');
 function renderRows() {
   rows.innerHTML = draft.map((v, i) => `<div class="row"><span>${i + 1}</span><input data-k="${i}" value="${esc(v)}" maxlength="40" autocomplete="off" aria-label="${esc(t('name'))} ${i + 1}"><button type="button" data-rm="${i}" aria-label="${esc(t('remove'))}">×</button></div>`).join('');
@@ -236,7 +208,7 @@ function renderRows() {
 rows.addEventListener('input', e => {
   const k = e.target.dataset.k; if (k == null) return;
   const v = e.target.value;
-  if (/[\n,;]/.test(v)) {                                  // вставили список
+  if (/[\n,;]/.test(v)) {                                  // a list was typed or pasted
     const parts = v.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
     draft.splice(+k, 1, ...parts); if (!draft.length) draft = [''];
     store.set('santa-draft', draft); renderRows();
@@ -272,7 +244,7 @@ $('add').addEventListener('click', () => addRow());
 $('fEdit').addEventListener('submit', e => {
   e.preventDefault();
   const names = draft.map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
-  const key = s => s.toLowerCase().replace(/ё/g, 'е');
+  const key = s => s.toLowerCase();
   const err = $('errEdit');
   rows.querySelectorAll('input').forEach(x => x.classList.remove('bad'));
   if (names.length < 3) return void (err.textContent = t('eMin'));
@@ -284,14 +256,14 @@ $('fEdit').addEventListener('submit', e => {
     rows.querySelectorAll('input').forEach(x => { if (dups.has(key(x.value.trim().replace(/\s+/g, ' ')))) x.classList.add('bad'); });
     return void (err.textContent = t('eDup'));
   }
-  // список проверен: выдаём ID и сразу тянем пары (до рассылки их можно перетянуть, изменив список)
+  // list checked: assign an ID and draw right away (editing the list before sharing redraws)
   draft = names; store.set('santa-draft', draft);
   cur = { id: newId(), names, to: draw(names.length), locked: false, sent: [], date: new Date().toLocaleDateString('sv') };
   store.set('santa-cur', cur);
   location.hash = 'g-' + cur.id;
 });
 
-// ---------- рассылка ----------
+// ---------- sharing ----------
 function lock() {
   if (cur.locked) return;
   cur.locked = true;
@@ -330,7 +302,7 @@ async function copy(text, ok) {
 $('people').addEventListener('click', async e => {
   const c = e.target.closest('[data-copy]'), s = e.target.closest('[data-sent]');
   if (c) { const i = +c.dataset.copy; if (await copy(t('msg')(cur.names[i], cur.id, linkFor(cur, i)), t('copied'))) markSent(i); }
-  else if (s) setTimeout(() => markSent(+s.dataset.sent), 0);   // ссылка откроется, затем список закроется
+  else if (s) setTimeout(() => markSent(+s.dataset.sent), 0);   // let the link open, then lock the list
 });
 $('copyAll').addEventListener('click', async () => {
   const all = cur.names.map((n, i) => `${n}: ${linkFor(cur, i)}`).join('\n\n');
@@ -339,7 +311,7 @@ $('copyAll').addEventListener('click', async () => {
 $('edit').addEventListener('click', () => { store.set('santa-cur', null); cur = null; location.hash = ''; });
 $('newG').addEventListener('click', () => { cur = null; location.hash = ''; });
 
-// ---------- участник ----------
+// ---------- participant ----------
 let me = null;
 function renderMe() {
   $('hello').textContent = t('hello')(me.n[me.m]);
@@ -350,13 +322,13 @@ function renderMe() {
 }
 $('openGift').addEventListener('click', () => $('app').classList.add('open'));
 
-// ---------- мои группы ----------
+// ---------- my groups ----------
 function renderMine() {
   $('vMine').hidden = !groups.length;
   $('mine').innerHTML = groups.map(g => `<li><span class="id">${esc(g.id)}</span><small>${esc(t('people')(g.names.length))} · ${esc(g.names.slice(0, 4).join(', '))}${g.names.length > 4 ? '…' : ''}</small><a class="btn ghost" style="min-height:36px;padding:4px 14px;font-size:15px" href="#g-${esc(g.id)}">${esc(t('openG'))}</a></li>`).join('');
 }
 
-// ---------- маршрутизация ----------
+// ---------- routing ----------
 function route() {
   const h = location.hash.slice(1);
   $('app').classList.remove('open');
@@ -380,22 +352,15 @@ function route() {
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
-// ---------- язык ----------
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.title = t('title');
-  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
-  $('lang').textContent = t('other'); $('lang').setAttribute('aria-label', t('otherLabel'));
-  route();
-}
-$('lang').addEventListener('click', () => { lang = lang === 'ru' ? 'en' : 'ru'; store.set('santa-lang', lang); applyLang(); });
+// ---------- text ----------
+document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
 
 let tt;
 function toast(s) { const el = $('toast'); el.textContent = s; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1800); }
 
-applyLang();
+route();
 
-// ---------- снег ----------
+// ---------- snow ----------
 const cv = $('snow'), ctx = cv.getContext('2d');
 let flakes = [];
 const size = () => { cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: 1 + Math.random() * 2.5, s: .4 + Math.random() })); };
