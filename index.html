@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тайный Санта</title>
-<meta name="claude:search" content="Страница Тайного Санты для пяти подруг. Участница выбирает своё имя, вводит личный код и открывает подарочную коробку, внутри которой написано, кому она дарит подарок. Тёмно-зелёный зимний фон, красная коробка с бантом и падающий снег.">
+<meta name="claude:search" content="Страница Тайного Санты для пяти подруг, на русском и английском (кнопка RU/EN). Участница выбирает своё имя, вводит личный код и открывает подарочную коробку, внутри которой написано, кому она дарит подарок. Тёмно-зелёный зимний фон, красная коробка с бантом и падающий снег.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,9 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
 .result p{margin:0;color:var(--soft)}
 .result strong{display:block;font:400 clamp(44px,11vw,64px)/1.1 Lobster,cursive;color:var(--gold);margin:6px 0 10px}
 .again{background:transparent;color:var(--soft);text-decoration:underline;margin-top:8px}
+.lang{position:absolute;top:0;right:0;z-index:2;background:transparent;color:var(--ink);border:2px solid var(--soft);font-weight:700;padding:6px 14px}
+main{padding-top:8px}
+@media(max-width:600px){main{padding-top:52px}}
 .foot{color:var(--soft);font-size:13px;margin-top:18px}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
@@ -44,8 +47,9 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
 <body>
 <canvas id="snow"></canvas>
 <main id="app">
-  <h1>Тайный Санта</h1>
-  <p class="sub">Выбери своё имя, введи личный код — и коробка откроется только для тебя.</p>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  <h1 data-i="title">Тайный Санта</h1>
+  <p class="sub" data-i="sub">Выбери своё имя, введи личный код — и коробка откроется только для тебя.</p>
 
   <svg class="box" viewBox="0 0 200 190" aria-hidden="true">
     <rect x="30" y="80" width="140" height="105" rx="8" fill="#e23b3b"/>
@@ -62,16 +66,16 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
   <div class="panel">
     <form id="f" novalidate>
       <div class="names" id="names" role="group" aria-label="Кто ты?"></div>
-      <label for="code">Твой секретный код</label>
+      <label for="code" data-i="label">Твой секретный код</label>
       <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например, снежок-42">
       <button class="go" id="go" disabled>Открыть подарок</button>
       <p class="err" id="err" role="alert"></p>
     </form>
     <div class="result" aria-live="polite">
-      <p><span id="who"></span>, ты Тайный Санта для</p>
+      <p><span id="who"></span><span data-i="you">, ты Тайный Санта для</span></p>
       <strong id="to"></strong>
-      <p>Тсс! Никому не говори 🤫</p>
-      <button class="again" id="again" type="button">Закрыть коробку</button>
+      <p data-i="shh">Тсс! Никому не говори 🤫</p>
+      <button class="again" id="again" type="button" data-i="close">Закрыть коробку</button>
     </div>
   </div>
   <p class="foot" id="foot"></p>
@@ -87,7 +91,37 @@ let me = null;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 names.innerHTML = DATA.people.map(p => `<button type="button" aria-pressed="false" data-n="${esc(p.name)}">${esc(p.name)}</button>`).join('');
-$('foot').textContent = DATA.drawn ? `Жеребьёвка проведена ${DATA.drawn.split('-').reverse().join('.')}` : 'Жеребьёвка ещё не проведена';
+const T = {
+  ru: { title: 'Тайный Санта', sub: 'Выбери своё имя, введи личный код — и коробка откроется только для тебя.', label: 'Твой секретный код', ph: 'например, снежок-42', go: 'Открыть подарок', busy: 'Открываю…', you: ', ты Тайный Санта для', shh: 'Тсс! Никому не говори 🤫', close: 'Закрыть коробку', who: 'Кто ты?', bad: 'Код не подходит. Проверь, что выбрано твоё имя и код без опечаток.', drawn: d => `Жеребьёвка проведена ${d}`, none: 'Жеребьёвка ещё не проведена', other: 'EN', otherLabel: 'Switch to English' },
+  en: { title: 'Secret Santa', sub: 'Pick your name, enter your personal code, and the box will open just for you.', label: 'Your secret code (in Russian, as you got it)', ph: 'e.g. снежок-42', go: 'Open the gift', busy: 'Opening…', you: ', you are the Secret Santa for', shh: 'Shh! Don’t tell anyone 🤫', close: 'Close the box', who: 'Who are you?', bad: 'Wrong code. Check that you picked your own name and typed the code correctly.', drawn: d => `Draw made on ${d}`, none: 'The draw hasn’t been made yet', other: 'RU', otherLabel: 'Переключить на русский' }
+};
+const EN_NAMES = { 'Алина': 'Alina', 'Алена': 'Alena', 'Лена': 'Lena', 'Надя': 'Nadya', 'Наташа': 'Natasha' };
+let lang = 'ru';
+try { if (localStorage.getItem('santa-lang') === 'en') lang = 'en'; } catch {}
+const nm = n => lang === 'en' ? (EN_NAMES[n] || n) : n;
+let gift = null;
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t[el.dataset.i]; });
+  code.placeholder = t.ph;
+  if (!go.dataset.busy) go.textContent = t.go;
+  names.setAttribute('aria-label', t.who);
+  names.querySelectorAll('button').forEach(b => { b.textContent = nm(b.dataset.n); });
+  $('foot').textContent = DATA.drawn ? t.drawn(DATA.drawn.split('-').reverse().join('.')) : t.none;
+  if (err.textContent) err.textContent = t.bad;
+  if (me) $('who').textContent = nm(me);
+  if (gift) $('to').textContent = nm(gift);
+  $('lang').textContent = t.other;
+  $('lang').setAttribute('aria-label', t.otherLabel);
+}
+$('lang').addEventListener('click', () => {
+  lang = lang === 'ru' ? 'en' : 'ru';
+  try { localStorage.setItem('santa-lang', lang); } catch {}
+  applyLang();
+});
+applyLang();
 
 const sync = () => { go.disabled = !(me && code.value.trim()); };
 names.addEventListener('click', e => {
@@ -112,19 +146,19 @@ async function decrypt(p, c) {
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   if (go.disabled) return;
-  go.disabled = true; go.textContent = 'Открываю…';
+  go.disabled = true; go.dataset.busy = 1; go.textContent = T[lang].busy;
   try {
     const to = await decrypt(DATA.people.find(p => p.name === me), code.value);
-    $('who').textContent = me; $('to').textContent = to;
+    gift = to; $('who').textContent = nm(me); $('to').textContent = nm(to);
     app.classList.add('open');
   } catch {
-    err.textContent = 'Код не подходит. Проверь, что выбрано твоё имя и код без опечаток.';
+    err.textContent = T[lang].bad;
   }
-  go.textContent = 'Открыть подарок'; sync();
+  delete go.dataset.busy; go.textContent = T[lang].go; sync();
 });
 
 $('again').addEventListener('click', () => {
-  app.classList.remove('open'); code.value = ''; $('to').textContent = ''; sync();
+  app.classList.remove('open'); code.value = ''; gift = null; $('to').textContent = ''; sync();
 });
 
 // снег
